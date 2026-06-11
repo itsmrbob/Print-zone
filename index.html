@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Zone</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <span class="drop blue"></span>
+        <span class="drop pink"></span>
+        <span class="drop yellow"></span>
+      </div>
+      <span>Print Zone</span>
+    </div>
+
+    <nav>
+      <button class="nav-item active" data-page="add-page">
+        <span class="circle-icon">+</span>
+        Add Order
+      </button>
+      <button class="nav-item" data-page="history-page">
+        <span class="line-icon">▣</span>
+        Order History
+      </button>
+      <button class="nav-item">
+        <span class="line-icon">⚙</span>
+        Settings
+      </button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div></div>
+      <div class="user-menu">
+        <span class="bell">♧</span>
+        <span class="avatar">PZ</span>
+        <span class="admin">Admin⌄</span>
+      </div>
+    </header>
+
+    <section id="add-page" class="page visible">
+      <h1>Add Order</h1>
+
+      <form id="orderForm" class="card form-card">
+        <div class="grid">
+          <div class="field">
+            <label>Customer Name</label>
+            <div class="input-icon">
+              <span>♙</span>
+              <input id="customer" placeholder="Enter customer name" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Order Date</label>
+            <div class="input-icon">
+              <input id="date" value="May 20, 2024" />
+              <span>▣</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Print</label>
+            <button type="button" class="bambu" onclick="openBambu()">
+              Open Bambu Handy App <span>↗</span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label>Quantity</label>
+            <input id="quantity" type="number" min="1" placeholder="Enter quantity" required />
+          </div>
+
+          <div class="field">
+            <label>Payment Type</label>
+            <select id="payment" required>
+              <option value="">Select payment type</option>
+              <option>Cash</option>
+              <option>Card</option>
+              <option>Apple Pay</option>
+              <option>Venmo</option>
+              <option>Zelle</option>
+              <option>PayPal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Status</label>
+            <select id="status">
+              <option>Pending</option>
+              <option>Processing</option>
+              <option>Shipped</option>
+              <option>Delivered</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field notes">
+          <label>Notes <span>(Optional)</span></label>
+          <textarea id="notes" placeholder="Enter any additional notes"></textarea>
+        </div>
+
+        <div class="buttons">
+          <button type="button" class="clear" onclick="clearForm()">Clear</button>
+          <button class="add">Add Order</button>
+        </div>
+      </form>
+
+      <div class="history-title-row">
+        <h1>Order History</h1>
+        <div class="tools">
+          <div class="search"><span>⌕</span><input placeholder="Search orders..." /></div>
+          <button class="filter">≡ &nbsp; Filter</button>
+        </div>
+      </div>
+
+      <section class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Print</th><th>Quantity</th><th>Total</th><th>Status</th><th>Order Date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders"></tbody>
+        </table>
+        <div class="footer">
+          <span>Showing 1 to 5 of 5 orders</span>
+          <div class="pages"><button>‹</button><button class="current">1</button><button>›</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="history-page" class="page">
+      <h1>Order History</h1>
+      <section class="card table-card full">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Customer</th><th>Print</th><th>Quantity</th><th>Total</th><th>Status</th><th>Order Date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders2"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
